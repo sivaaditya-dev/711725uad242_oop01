@@ -12,8 +12,11 @@ class EBook(Book):
     def give_back(self):
         pass
 
+    def describe(self):
+        return f"{self.title} by {self.author} (e-book, {self.size_mb} MB)"
+
     def loan_days(self):
         return 7
 
-    def describe(self):
-        return f"{self.title} by {self.author} (e-book, {self.size_mb} MB)"
+    def __repr__(self):
+        return f"EBook({self.title!r}, {self.author!r}, {self.size_mb})"

@@ -2,11 +2,15 @@ from book import Book
 from ebook import EBook
 from library import Library
 
-lib = Library("Campus Library")
-lib.add(Book("Fluent Python", "Luciano Ramalho", 2))
-lib.add(Book("Automate the Boring Stuff", "Al Sweigart", 1))
-lib.add(EBook("Python Tricks", "Dan Bader", 5))
+library = Library("Campus Library")
+library.add(Book("Fluent Python", "Luciano Ramalho", 2))
+library.add(Book.from_line("Automate the Boring Stuff;Al Sweigart;1"))
+library.add(EBook("Python Tricks", "Dan Bader", 5))
 
-print(lib.report())
-print(lib.find("Python Tricks").loan_days())
-print(lib.find("Unknown"))
+print(len(library))
+print("Fluent Python" in library)
+print("Dune" in library)
+for item in library:
+    print(item)
+print(repr(library.find("Fluent Python")))
+print(Book("Emma", "Jane Austen") == Book("Emma", "Jane Austen", 3))
